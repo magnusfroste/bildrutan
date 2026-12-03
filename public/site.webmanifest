@@ -1,0 +1,16 @@
+{
+  "name": "Bildrutan – komposition och bildspråk, bild åk 7–9",
+  "short_name": "Bildrutan",
+  "description": "Komposition och bildspråk: tredjedelslinjer, symmetri och horisontens läge. Du är fotograf och bygger en bildserie.",
+  "lang": "sv",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#FBF7EF",
+  "theme_color": "#1F5E6B",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

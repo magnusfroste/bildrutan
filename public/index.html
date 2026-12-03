@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<title>Bildrutan – komposition och bildspråk, bild åk 7–9</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="skolappar:version" content="1">
+<meta name="skolappar:updated" content="2026-12-03">
+<meta name="description" content="Komposition och bildspråk i bild åk 7–9: tredjedelslinjerna, symmetri, luft i blickriktningen och horisontens läge. Du är fotograf och bygger en bildserie med femton bilder. Uppgifterna läses upp med förinspelad röst.">
+<meta name="theme-color" content="#FBF7EF">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="startskarm">
+  <div class="startinre">
+    <div id="startkotte" aria-hidden="true"></div>
+    <h1>Bildrutan</h1>
+    <p class="starttext">Du är fotograf. Läs uppgiften, lyssna om du vill, och flytta Kotten och horisonten tills bilden stämmer. Tryck sedan på <strong>Ta bild</strong>. Varje godkänd bild hamnar i din bildserie. Nivå 1 handlar om tredjedelslinjerna, nivå 2 om horisonten och nivå 3 om båda samtidigt. Ett fel kostar inget: du får en ledtråd och kan ta om bilden.</p>
+    <button id="spela" class="play" type="button">Spela</button>
+    <p class="starttext liten">Åk 7–9, bild. En runda tar ungefär fem minuter.</p>
+    <div class="larare">
+      <h2>För dig som är vuxen</h2>
+      <p><strong>Lgr22, bild åk 7–9:</strong> ”Former, färger och bildkompositioner samt deras betydelsebärande egenskaper och hur dessa kan användas i bildskapande arbete.” (BL.7-9.2.1)</p>
+      <p>Appen tränar den punkten i tre nivåer med fem uppgifter i varje. Eleven placerar motivet på tredjedelslinjen, i mitten eller långt ut i kanten med luft i blickriktningen, flyttar horisonten för att bestämma hur mycket himmel och mark bilden ska ha, och kombinerar till slut båda och prövar balans mot ett träd i bilden. Varje svar följs av en förklaring som skrivs och läses upp.</p>
+      <p>Allt ritas i koden – inga foton och inga figurer från andra. Uppgifterna läses upp med förinspelad röst och står också skrivna, så appen fungerar med ljudet avstängt. Inga konton, ingen reklam, inga länkar ut och inga uppgifter om barn.</p>
+    </div>
+    <p class="version">Version 1 · uppdaterad 2026-12-03</p>
+  </div>
+</div>
+
+<header id="hud" hidden>
+  <span id="nivaText" role="status" aria-live="polite">Nivå 1: Tredjedelslinjerna</span>
+  <span class="stjarna" aria-hidden="true">★</span><span id="stjarnText" aria-label="stjärnor i denna nivå">0</span>
+  <span id="prickar" aria-hidden="true"></span>
+  <button id="ljud" type="button" aria-label="Stäng av ljudet" aria-pressed="true">🔊</button>
+</header>
+
+<main id="spel" hidden>
+  <p id="fragText" aria-live="polite"></p>
+  <div id="scen">
+    <canvas id="duk" role="img" aria-label="En bildruta med himmel, mark, sol och Kotten. Dra Kotten i sidled och horisonten upp och ned."></canvas>
+    <div id="kotte" aria-hidden="true"></div>
+  </div>
+  <div id="knapprad">
+    <button id="taBild" type="button">Ta bild</button>
+    <button id="rutnat" type="button" aria-pressed="true">Rutnät</button>
+  </div>
+  <p id="svarText" aria-live="polite"></p>
+</main>
+
+<div id="ruta" hidden>
+  <div class="ruteinre">
+    <div id="rutaKotte" aria-hidden="true"></div>
+    <p id="rutaText"></p>
+    <p id="rutaSiffra"></p>
+    <div id="serie" aria-label="Din bildserie"></div>
+    <button id="rutaKnapp" type="button" aria-label="Spela igen">▶</button>
+  </div>
+</div>
+
+<script src="ljud/lines.js"></script>
+<script src="ljud/rosten.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="https://www.skolappar.org/kotten.js" defer></script>
+</body>
+</html>
