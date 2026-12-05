@@ -52,7 +52,7 @@ ok('varje mp3-fil finns', [...sägs].every((t) => fs.existsSync(path.join(PUB, '
 
 /* röst och teknik */
 ok('ingen talsyntes i appen', !/speechSynthesis/.test(app + html + rosten));
-ok('appen frågar __rost', /__rost\(/.test(app));
+ok('appen frågar __rost', /window\.__rost\b/.test(app));
 ok('kotten.js med', /skolappar\.org\/kotten\.js/.test(html));
 ok('rätt scriptordning', html.indexOf('ljud/lines.js') < html.indexOf('data.js') && html.indexOf('data.js') < html.indexOf('app.js'));
 ok('lang=sv', /<html lang="sv">/.test(html));

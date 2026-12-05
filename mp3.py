@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""mp3.py – färdiga röstfiler (sv-SE-SofieNeural via edge-tts). Kör: python3 mp3.py"""
+"""mp3.py – färdiga röstfiler. Sedan 2026-12-05 inspelade med Shipholms röst malin (ElevenLabs) under samma filnamn; edge-tts nedan är den gamla vägen. Kör: python3 mp3.py"""
 import hashlib
 import json
 import os

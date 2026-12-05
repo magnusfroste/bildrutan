@@ -11,9 +11,10 @@
  */
 (function () {
   var ROST = (window.__ROST = window.__ROST || {});
-  var inne = null, senast = 0;
+  var inne = null, senast = 0, ko = [];
 
   function stopp() {
+    ko = [];
     if (inne) {
       try { inne.pause(); } catch (e) {}
       try { inne.currentTime = 0; } catch (e) {}
@@ -23,22 +24,43 @@
   window.__rostStopp = stopp;
   window.__rostFinns = function (text) { return !!(text && ROST[text.trim()]); };
 
+  function spela(id) {
+    try {
+      var a = new Audio('ljud/' + id + '.mp3');
+      a.preload = 'auto';
+      var vidare = function () {
+        if (inne !== a) return;
+        inne = null;
+        if (ko.length) spela(ko.shift());
+      };
+      a.addEventListener('ended', vidare);
+      a.addEventListener('error', vidare);
+      inne = a;
+      senast = Date.now();
+      var p = a.play();
+      if (p && p.catch) p.catch(function () { /* tyst: ljud kräver ett tryck först */ vidare(); });
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  /* Avbryter det som spelas – för svar på något barnet just gjorde. */
   window.__rost = function (text, nu) {
     if (!text) return false;
     var id = ROST[String(text).trim()];
     if (!id) return false;
     stopp(); /* en röst i taget – annars pratar två filer i munnen på varandra */
-    try {
-      var a = new Audio('ljud/' + id + '.mp3');
-      a.preload = 'auto';
-      inne = a;
-      senast = Date.now();
-      var p = a.play();
-      if (p && p.catch) p.catch(function () { /* tyst: ljud kräver ett tryck först */ });
-      return true;
-    } catch (e) {
-      return false;
-    }
+    return spela(id);
+  };
+
+  /* Väntar tills det som spelas är klart – så att en mening aldrig klipps av. */
+  window.__rostEfter = function (text) {
+    if (!text) return false;
+    var id = ROST[String(text).trim()];
+    if (!id) return false;
+    if (inne && !inne.paused && !inne.ended) { ko.push(id); return true; }
+    return spela(id);
   };
 
   /* Ett tryck på sidan låser upp ljudet i iOS/Safari: spela en tyst fil en gång. */

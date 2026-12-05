@@ -14,9 +14,10 @@ const SNAP_KX = [0.15, 1 / 3, 0.5, 2 / 3, 0.85];
 const SNAP_HY = [0.25, 1 / 3, 0.5, 2 / 3, 0.75];
 const TOL = 0.045;
 
-function tala(text) {
+function tala(text, efter) {
   if (!S.ljud || !text) return;
-  if (window.__rost && window.__rost(text)) return;
+  const f = efter ? window.__rostEfter : window.__rost;
+  if (f && f(text)) return;
   console.warn('saknar mp3:', text);
 }
 function skicka(ev, extra) {
@@ -165,6 +166,7 @@ function pos(ev) {
   return { x: (ev.clientX - r.left) / r.width, y: (ev.clientY - r.top) / r.height };
 }
 function ner(ev) {
+  if (S.tagen) return; /* bilden är tagen: den står kvar att titta på */
   if (S.klar) return;
   ev.preventDefault();
   const p = pos(ev);
@@ -175,6 +177,7 @@ function ner(ev) {
   try { duk.setPointerCapture(ev.pointerId); } catch (e) {}
 }
 function ror(ev) {
+  if (S.tagen) return;
   if (!drag || S.klar) return;
   ev.preventDefault();
   const p = pos(ev);
@@ -205,7 +208,7 @@ function startaNiva(n) {
   visaFrag();
   skicka('round_start');
   skicka('level', n + 1);
-  tala(D.nivaer[n].intro);
+  tala(D.nivaer[n].intro, true);
 }
 
 function visaFrag() {
@@ -214,14 +217,17 @@ function visaFrag() {
   $('#svarText').textContent = '';
   $('#svarText').className = '';
   $('#taBild').disabled = false;
+  $('#taBild').textContent = 'Ta bild';
+  S.tagen = false;
   S.miss = 0;
   visaPrickar();
   rita(false);
-  setTimeout(() => tala(u.q), 350);
+  setTimeout(() => tala(u.q, true), 350);
 }
 
 function taBild() {
   if (S.klar) return;
+  if (S.tagen) { if (window.__rostStopp) window.__rostStopp(); nasta(); return; }
   const u = nuvarande();
   const ok = (arr, v) => !arr || arr.some((t) => Math.abs(t - v) <= TOL);
   const ratt = ok(u.mal.kx, S.kx) && ok(u.mal.hy, S.hy);
@@ -230,14 +236,15 @@ function taBild() {
     $('#stjarnText').textContent = String(S.stjarnor[S.niva]);
     $('#svarText').textContent = u.bra;
     $('#svarText').className = 'ratt';
-    $('#taBild').disabled = true;
+    S.tagen = true;
+    $('#taBild').textContent = 'Nästa bild →';
     tala(u.bra);
     // spara bilden utan rutnät
     const rutan = S.rutnat;
     S.rutnat = false; rita(false);
     try { S.foton.push(duk.toDataURL('image/jpeg', 0.62)); } catch (e) { S.foton.push(''); }
     S.rutnat = rutan; rita(false);
-    setTimeout(nasta, 1700);
+    /* Ingen automatisk fortsättning: bilden och kommentaren står kvar tills eleven trycker Nästa. */
   } else {
     S.miss++;
     $('#svarText').textContent = S.miss >= 2 ? u.fel2 : u.fel1;
@@ -272,7 +279,7 @@ function slut() {
     serie.appendChild(im);
   });
   $('#ruta').hidden = false;
-  tala(sum === 15 ? D.FRASER.slut : D.FRASER.slutNara);
+  tala(sum === 15 ? D.FRASER.slut : D.FRASER.slutNara, true);
 }
 
 /* ---------- start ---------- */
@@ -312,6 +319,7 @@ function bind() {
   window.addEventListener('keydown', (e) => {
     if ($('#spel').hidden) return;
     const st = 0.02;
+    if (S.tagen && e.key.startsWith('Arrow')) return;
     if (e.key === 'ArrowLeft' && S.niva !== 1) { S.kx = snap(Math.max(0.06, S.kx - st), SNAP_KX); rita(S.miss >= 2); e.preventDefault(); }
     if (e.key === 'ArrowRight' && S.niva !== 1) { S.kx = snap(Math.min(0.94, S.kx + st), SNAP_KX); rita(S.miss >= 2); e.preventDefault(); }
     if (e.key === 'ArrowUp' && S.niva !== 0) { S.hy = snap(Math.max(0.12, S.hy - st), SNAP_HY); rita(S.miss >= 2); e.preventDefault(); }
