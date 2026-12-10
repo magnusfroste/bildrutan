@@ -60,7 +60,9 @@ ok('viewport-fit=cover', /viewport-fit=cover/.test(html));
 ok('kodsnuttens händelser', ['round_start', 'round_done', 'level', 'hint', 'sound_off'].every((e) => app.includes("'" + e + "'")));
 ok('Lgr22-citat ordagrant', html.includes('Former, färger och bildkompositioner samt deras betydelsebärande egenskaper och hur dessa kan användas i bildskapande arbete.'));
 ok('BL.7-9.2.1 angiven', html.includes('BL.7-9.2.1'));
-ok('ingen extern resurs utom kotten.js', (html.match(/https?:\/\//g) || []).length === 1);
+/* canonical, og:url och delningsbild (appens egen adress och katalogens bild) och länken till katalogsidan är metadata och länkar, inget som laddas */
+const DELNING = /(href|content)="https:\/\/(bildrutan|www)\.skolappar\.org\/[^"]*"/g;
+ok('ingen extern resurs utom kotten.js', (html.replace(DELNING, '').match(/https?:\/\//g) || []).length === 1);
 
 console.log(`${n} kontroller, ${fel} fel`);
 process.exit(fel ? 1 : 0);
